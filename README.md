@@ -9,10 +9,20 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Place the trained weights at `model/stage1_best.pt` (ignored by Git). The model is loaded once
-at startup; a missing or incompatible checkpoint aborts the start with a clear error.
+> **Action required before the first run.** The model weights are not stored in Git, so you must
+> supply them yourself:
+> 1. Put a trained weights file (e.g. `stage1_best.pt`) in the `model/` folder.
+> 2. Create `.env` and set `MODEL_NAME` to that file's name, without the folder
+>    (e.g. `MODEL_NAME=stage1_best`). The default is `stage1_best`, so this is only needed
+>    if your file is named differently.
+>
+> Without a matching file the backend refuses to start.
 
-Optional settings in `.env`: `MODEL_CHECKPOINT_PATH`, `MAX_UPLOAD_SIZE_MB` (default 10),
+The model file is chosen by name with `MODEL_NAME` (the `.pt` extension is optional). The model is
+loaded once at startup; a missing or incompatible file aborts the start with an error listing the
+available models. Switching models requires a restart.
+
+Optional settings in `.env`: `MODEL_NAME`, `MODEL_DIR`, `MAX_UPLOAD_SIZE_MB` (default 10),
 `MAX_AUDIO_DURATION_SECONDS` (default 10; the model analyses only the first 1.5 s).
 
 ## Run

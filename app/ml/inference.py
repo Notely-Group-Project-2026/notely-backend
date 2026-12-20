@@ -28,7 +28,11 @@ class NotePredictor:
     @staticmethod
     def _load_model(checkpoint_path: Path, device: torch.device) -> PianoNoteCNN:
         if not checkpoint_path.is_file():
-            raise CheckpointError(f"Model checkpoint not found: {checkpoint_path.resolve()}")
+            available = sorted(p.stem for p in checkpoint_path.parent.glob("*.pt"))
+            raise CheckpointError(
+                f"Model checkpoint not found: {checkpoint_path.resolve()}. "
+                f"Available models: {', '.join(available) or 'none'}"
+            )
 
         model = PianoNoteCNN().to(device)
         try:
