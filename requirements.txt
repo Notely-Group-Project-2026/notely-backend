@@ -3,4 +3,7 @@ uvicorn[standard]
 pydantic
 pydantic-settings
 python-multipart
-httpx
+torch
+numpy
+librosa
+soundfile
