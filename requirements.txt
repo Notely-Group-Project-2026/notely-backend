@@ -1,3 +1,6 @@
-fastapi[standard]
+fastapi
+uvicorn[standard]
+pydantic
 pydantic-settings
-uvicorn
+python-multipart
+httpx
