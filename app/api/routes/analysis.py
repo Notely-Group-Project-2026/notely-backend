@@ -20,7 +20,7 @@ async def analyze(
     try:
         return await analyze_audio(
             file=file,
-            client=request.app.state.model_http,
+            predictor=request.app.state.predictor,
         )
     finally:
         await file.close()

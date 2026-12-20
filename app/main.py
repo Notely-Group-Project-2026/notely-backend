@@ -1,26 +1,21 @@
 from contextlib import asynccontextmanager
 
-import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import analysis, health
 from app.core.config import get_settings
+from app.ml.inference import NotePredictor
 
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with httpx.AsyncClient(
-        base_url=settings.model_service_url,
-        timeout=httpx.Timeout(
-            settings.model_timeout_seconds,
-            connect=5.0,
-        ),
-    ) as client:
-        app.state.model_http = client
-        yield
+    # Load the model once per process; a missing or incompatible checkpoint aborts startup.
+    app.state.predictor = NotePredictor(settings.model_checkpoint_path)
+    yield
+
 
 app = FastAPI(
     title=settings.app_name,
