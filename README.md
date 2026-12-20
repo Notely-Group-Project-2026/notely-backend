@@ -33,6 +33,19 @@ python server.py
 
 Swagger UI: http://localhost:8000/docs
 
+### Docker (backend + frontend)
+
+Requires the `notely-frontend` repository in a folder next to this one (`../notely-frontend`) and
+the weights in `model/` (see Setup). Settings are read from `.env` if it exists.
+
+```bash
+docker compose up --build
+```
+
+Frontend: http://localhost:3000, backend: http://localhost:8000. The weights are mounted
+read-only from `./model` and are not part of the image, so changing `MODEL_NAME` only needs
+`docker compose restart backend`. The image uses CPU-only PyTorch.
+
 ```bash
 curl -F "file=@note.wav" http://localhost:8000/api/v1/analysis
 ```
