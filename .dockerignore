@@ -1,9 +1,0 @@
-.git
-.idea
-.venv
-__pycache__
-*.pyc
-.env
-.env.*
-model
-README.md
