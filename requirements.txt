@@ -1,10 +1,6 @@
-asgiref
-Django
-django-cors-headers
+django
 djangorestframework
 djangorestframework-simplejwt
-PyJWT
-pytz
-sqlparse
+djangorestframework-stubs
 psycopg2-binary
 python-dotenv
